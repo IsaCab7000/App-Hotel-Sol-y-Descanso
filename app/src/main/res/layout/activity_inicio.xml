@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:id="@+id/main_inicio">
+
+    <ImageView
+        android:id="@+id/imgInicio"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/bg_hotel" />
+
+    <View
+        android:id="@+id/bgGradienteInicio"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_gradiente_inicio" />
+
+    <LinearLayout
+        android:id="@+id/clInicio"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:paddingHorizontal="34dp"
+        android:paddingTop="52dp">
+
+        <LinearLayout
+            android:id="@+id/grupoTituloInicio"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <TextView
+                android:id="@+id/tvHotel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="HOTEL\nSOL Y DESCANSO"
+                android:textColor="@color/blanco"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:letterSpacing="0.08" />
+
+            <TextView
+                android:id="@+id/tvTituloSesion"
+                android:layout_width="304dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="73dp"
+                android:gravity="center"
+                android:text="Encuentra tu habitación ideal"
+                android:textColor="@color/blanco"
+                android:textSize="20sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/grupoLogin"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="90dp"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <TextView
+                android:id="@+id/tvPreguntaInicio"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="¿Deseas iniciar sesión?"
+                android:textColor="@color/blanco"
+                android:textSize="14sp" />
+
+            <LinearLayout
+                android:id="@+id/btnIniciarSesion"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_boton_rojo"
+                android:gravity="center"
+                android:elevation="4dp">
+
+                <TextView
+                    android:id="@+id/tvBtnIniciar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="INICIAR SESIÓN"
+                    android:textColor="@color/blanco"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/grupoRegistrarte"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <TextView
+                android:id="@+id/tvPreguntaRegistro"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Si no tienes un usuario registrate"
+                android:textColor="@color/blanco"
+                android:textSize="14sp" />
+
+            <LinearLayout
+                android:id="@+id/btnRegistrarse"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_boton_blanco"
+                android:gravity="center"
+                android:elevation="4dp">
+
+                <TextView
+                    android:id="@+id/tvBtnRegistrarse"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="REGISTRARSE"
+                    android:textColor="@color/rojo_principal"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvSlogan2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:text="Siempre pendientes de tu comodidad..."
+            android:textColor="@color/blanco"
+            android:textSize="14sp"
+            android:gravity="center" />
+
+    </LinearLayout>
+</FrameLayout>

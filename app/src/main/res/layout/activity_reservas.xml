@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:id="@+id/drawerLayout" android:layout_width="match_parent" android:layout_height="match_parent" android:fitsSystemWindows="true">
+  <androidx.constraintlayout.widget.ConstraintLayout
+      android:layout_width="match_parent" android:layout_height="match_parent"
+      android:background="@color/blanco">
+    <!-- CONTENIDO QUE PUEDE DESPLAZARSE -->
+    <ScrollView android:id="@+id/svReservas" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent">
+      <LinearLayout android:id="@+id/llContenidoReservas" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingBottom="125dp">
+        <!-- FOTO SUPERIOR -->
+        <FrameLayout android:layout_width="match_parent" android:layout_height="336dp">
+          <ImageView android:id="@+id/imgFondoReservas" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:src="@drawable/img_inicio" android:contentDescription="@null"/>
+          <!-- DEGRADADO DE FOTO A BLANCO -->
+          <View android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/bg_gradiente_home"/>
+          <!-- HORA Y FECHA -->
+          <LinearLayout android:id="@+id/clDateTime" android:layout_width="315dp" android:layout_height="wrap_content" android:layout_gravity="top|center_horizontal" android:layout_marginTop="145dp" android:gravity="center" android:orientation="vertical">
+            <TextView android:id="@+id/tvHoraActual" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:letterSpacing="0.08" android:textColor="#B0FFFFFF" android:textSize="46sp" android:textStyle="bold" tools:text="09:00"/>
+            <TextView android:id="@+id/tvFechaActual" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:letterSpacing="0.08" android:textColor="#C2FFFFFF" android:textSize="11sp" tools:text="Sábado, 17 de Agosto del 2026"/>
+          </LinearLayout>
+        </FrameLayout>
+        <!-- TARJETAS DE RESERVAS -->
+        <LinearLayout android:id="@+id/llOpcionesReservas" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="-87dp" android:gravity="center_horizontal" android:orientation="vertical" android:paddingHorizontal="17dp">
+          <!-- ========================= -->
+          <!-- REALIZAR UNA RESERVA -->
+          <!-- ========================= -->
+          <LinearLayout android:id="@+id/clCardCrearReserva" android:layout_width="match_parent" android:layout_height="210dp" android:background="@drawable/bg_card" android:elevation="8dp" android:gravity="center_vertical" android:orientation="vertical" android:padding="32dp">
+            <TextView android:id="@+id/tvTituloCrearReserva" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Realizar una reserva" android:textColor="@color/texto_oscuro" android:textSize="24sp" android:textStyle="bold"/>
+            <TextView android:id="@+id/tvDescripcionCrearReserva" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:lineSpacingExtra="2dp" android:text="Haga click en el botón de abajo para registrar una reserva." android:textColor="@color/texto_oscuro" android:textSize="16sp"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="41dp" android:layout_marginTop="24dp" android:gravity="end">
+              <TextView android:id="@+id/btnCrearReserva" android:layout_width="wrap_content" android:layout_height="40dp" android:background="@drawable/bg_boton_reserva" android:gravity="center" android:paddingHorizontal="12dp" android:text="Crear Reserva" android:textColor="@color/blanco" android:textSize="16sp"/>
+            </LinearLayout>
+          </LinearLayout>
+          <!-- ========================= -->
+          <!-- BUSCAR RESERVA -->
+          <!-- ========================= -->
+          <LinearLayout android:id="@+id/clCardBuscarReserva" android:layout_width="match_parent" android:layout_height="210dp" android:layout_marginTop="28dp" android:background="@drawable/bg_card" android:elevation="8dp" android:gravity="center_vertical" android:orientation="vertical" android:padding="32dp">
+            <TextView android:id="@+id/tvTituloBuscarReserva" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Buscar reservas" android:textColor="@color/texto_oscuro" android:textSize="24sp" android:textStyle="bold"/>
+            <TextView android:id="@+id/tvDescripcionBuscarReserva" android:layout_width="match_parent" android:layout_height="42dp" android:layout_marginTop="12dp" android:lineSpacingExtra="2dp" android:text="Haga click en el botón de abajo para registrar una reserva." android:textColor="@color/texto_oscuro" android:textSize="16sp"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="43dp" android:layout_marginTop="24dp" android:gravity="end">
+              <TextView android:id="@+id/btnBuscarReserva" android:layout_width="wrap_content" android:layout_height="40dp" android:background="@drawable/bg_boton_reserva" android:gravity="center" android:paddingHorizontal="12dp" android:text="Buscar Reserva" android:textColor="@color/blanco" android:textSize="16sp"/>
+            </LinearLayout>
+          </LinearLayout>
+          <!-- ========================= -->
+          <!-- CANCELAR RESERVA -->
+          <!-- ========================= -->
+          <LinearLayout android:id="@+id/clCardCancelarReserva" android:layout_width="match_parent" android:layout_height="210dp" android:layout_marginTop="28dp" android:background="@drawable/bg_card" android:elevation="8dp" android:gravity="center_vertical" android:orientation="vertical" android:padding="32dp">
+            <TextView android:id="@+id/tvTituloCancelarReserva" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Cancelar una reserva" android:textColor="@color/texto_oscuro" android:textSize="24sp" android:textStyle="bold"/>
+            <TextView android:id="@+id/tvDescripcionCancelarReserva" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:lineSpacingExtra="2dp" android:text="Haga click en el botón de abajo para finalizar una reserva." android:textColor="@color/texto_oscuro" android:textSize="16sp"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="47dp" android:layout_marginTop="24dp" android:gravity="end">
+              <TextView android:id="@+id/btnCancelarReserva" android:layout_width="wrap_content" android:layout_height="40dp" android:background="@drawable/bg_boton_reserva" android:gravity="center" android:paddingHorizontal="12dp" android:text="Cancelar Reserva" android:textColor="@color/blanco" android:textSize="16sp"/>
+            </LinearLayout>
+          </LinearLayout>
+        </LinearLayout>
+      </LinearLayout>
+    </ScrollView>
+    <!-- BARRA SUPERIOR -->
+    <include android:id="@+id/clAppBar" layout="@layout/toolbar_superior" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toTopOf="parent"/>
+    <!-- BARRA DE NAVEGACIÓN INFERIOR -->
+    <include android:id="@+id/clNavegacionBar" layout="@layout/bottom_nav_bar" android:layout_width="0dp" android:layout_height="wrap_content" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintBottom_toBottomOf="parent"/>
+    <!-- POPUP DEL AVATAR -->
+    <include android:id="@+id/popupMenuAvatar" layout="@layout/popup_menu_avatar" android:layout_width="170dp" android:layout_height="wrap_content" android:layout_marginTop="79dp" android:layout_marginEnd="16dp" android:visibility="gone" app:layout_constraintTop_toTopOf="parent" app:layout_constraintEnd_toEndOf="parent" android:elevation="20dp"/>
+  </androidx.constraintlayout.widget.ConstraintLayout>
+  <!-- Menú lateral real del DrawerLayout -->
+  <include android:id="@+id/drawerMenuLateral" layout="@layout/activity_menu_lateral" android:layout_width="320dp" android:layout_height="match_parent" android:layout_gravity="start"/>
+</androidx.drawerlayout.widget.DrawerLayout>

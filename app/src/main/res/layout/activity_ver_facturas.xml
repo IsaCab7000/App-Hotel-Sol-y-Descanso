@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:id="@+id/drawerLayout" android:layout_width="match_parent" android:layout_height="match_parent" android:fitsSystemWindows="true">
+  <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/blanco">
+    <!-- TOP BAR -->
+    <include android:id="@+id/clAppBar" layout="@layout/toolbar_superior" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"/>
+    <!-- TÍTULO + REGRESAR -->
+    <LinearLayout android:id="@+id/clTituloVerFacturas" android:layout_width="358dp" android:layout_height="39dp" android:layout_marginTop="94dp" android:gravity="center_vertical" android:orientation="horizontal" app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
+      <ImageView android:id="@+id/btnRegreso" android:layout_width="18dp" android:layout_height="18dp" android:contentDescription="Regresar" android:src="@drawable/ic_regresar"/>
+      <TextView android:id="@+id/tvTituloVerFacturas" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="9dp" android:text="Facturas generadas" android:textColor="@color/texto_oscuro" android:textSize="24sp" android:textStyle="bold"/>
+    </LinearLayout>
+    <!-- DESCRIPCIÓN -->
+    <TextView android:id="@+id/tvDescripcionFacturas" android:layout_width="340dp" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Consulte las facturas registradas en el sistema." android:textColor="#555555" android:textSize="14sp" app:layout_constraintTop_toBottomOf="@id/clTituloVerFacturas" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"/>
+    <!-- LISTA DE FACTURAS -->
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvFacturas" android:layout_width="0dp" android:layout_height="0dp" android:layout_marginStart="16dp" android:layout_marginTop="18dp" android:layout_marginEnd="16dp" android:clipToPadding="false" android:paddingBottom="20dp" app:layout_constraintTop_toBottomOf="@id/tvDescripcionFacturas" app:layout_constraintBottom_toTopOf="@id/clNavegacionBar" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" tools:listitem="@layout/item_factura"/>
+    <!-- MENSAJE CUANDO NO HAY FACTURAS -->
+    <TextView android:id="@+id/tvSinFacturas" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:text="No hay facturas registradas." android:textColor="#717182" android:textSize="15sp" android:visibility="gone" app:layout_constraintTop_toTopOf="@id/rvFacturas" app:layout_constraintBottom_toBottomOf="@id/rvFacturas" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" tools:visibility="gone"/>
+    <!-- BOTTOM NAV -->
+    <include android:id="@+id/clNavegacionBar" layout="@layout/bottom_nav_bar" android:layout_width="0dp" android:layout_height="wrap_content" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintBottom_toBottomOf="parent"/>
+    <!-- Popup del avatar -->
+    <include android:id="@+id/popupMenuAvatar" layout="@layout/popup_menu_avatar" android:layout_width="170dp" android:layout_height="wrap_content" android:layout_marginTop="79dp" android:layout_marginEnd="16dp" android:visibility="gone" android:elevation="20dp" app:layout_constraintTop_toTopOf="parent" app:layout_constraintEnd_toEndOf="parent"/>
+  </androidx.constraintlayout.widget.ConstraintLayout>
+  <!-- Menú lateral real del DrawerLayout -->
+  <include android:id="@+id/drawerMenuLateral" layout="@layout/activity_menu_lateral" android:layout_width="320dp" android:layout_height="match_parent" android:layout_gravity="start"/>
+</androidx.drawerlayout.widget.DrawerLayout>

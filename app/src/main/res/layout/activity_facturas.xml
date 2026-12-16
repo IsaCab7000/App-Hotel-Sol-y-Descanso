@@ -1,0 +1,110 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:id="@+id/drawerLayout" android:layout_width="match_parent" android:layout_height="match_parent" android:fitsSystemWindows="true">
+  <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/blanco">
+    <!-- ========================================= -->
+    <!-- IMAGEN SUPERIOR -->
+    <!-- ========================================= -->
+    <ImageView android:id="@+id/imgFacturacion" android:layout_width="0dp" android:layout_height="336dp" android:scaleType="centerCrop" android:src="@drawable/img_inicio" app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"/>
+    <!-- ========================================= -->
+    <!-- DEGRADADO -->
+    <!-- ========================================= -->
+    <View android:id="@+id/bgGradienteFacturacion" android:layout_width="0dp" android:layout_height="336dp" android:background="@drawable/bg_gradiente_home" app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"/>
+    <!-- ========================================= -->
+    <!-- TOP BAR REUTILIZADO -->
+    <!-- ========================================= -->
+    <!-- ========================================= -->
+    <!-- HORA Y FECHA REUTILIZADAS -->
+    <!-- ========================================= -->
+    <LinearLayout android:id="@+id/clDateTime" android:layout_width="315dp" android:layout_height="wrap_content" android:layout_marginTop="145dp" android:gravity="center" android:orientation="vertical" app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
+      <TextView android:id="@+id/tvHoraActual" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:letterSpacing="0.08" android:textColor="#B0FFFFFF" android:textSize="46sp" android:textStyle="bold" tools:text="09:00"/>
+      <TextView android:id="@+id/tvFechaActual" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:letterSpacing="0.08" android:textColor="#C2FFFFFF" android:textSize="11sp" tools:text="Sábado, 17 de Agosto del 2026"/>
+    </LinearLayout>
+    <!-- ========================================= -->
+    <!-- CONTENIDO -->
+    <!-- ========================================= -->
+    <ScrollView android:id="@+id/svFacturacion" android:layout_width="0dp" android:layout_height="0dp" android:fillViewport="true" android:clipToPadding="false" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toTopOf="@id/clNavegacionBar" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
+      <LinearLayout android:id="@+id/llContenidoFacturacion" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="17dp" android:paddingTop="249dp" android:paddingEnd="17dp" android:paddingBottom="24dp">
+        <!-- ========================================= -->
+        <!-- GENERAR FACTURA -->
+        <!-- ========================================= -->
+        <LinearLayout android:id="@+id/clCardGenerarFactura" android:layout_width="match_parent" android:layout_height="210dp" android:background="@drawable/bg_card" android:elevation="6dp" android:orientation="vertical" android:padding="22dp">
+          <TextView android:id="@+id/tvTituloGenerarFactura" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Generar factura" android:textColor="@color/texto_oscuro" android:textSize="22sp" android:textStyle="bold"/>
+          <TextView android:id="@+id/tvDescripcionGenerarFactura" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Genere una factura a partir de una reserva registrada." android:textColor="#555555" android:textSize="15sp"/>
+          <TextView android:id="@+id/btnGenerarFactura" style="@style/BotonPrimario" android:layout_width="170dp" android:layout_height="40dp" android:layout_gravity="end" android:layout_marginTop="24dp" android:backgroundTint="@color/color_facturacion" android:text="Generar factura"/>
+        </LinearLayout>
+        <!-- ========================================= -->
+        <!-- BUSCAR FACTURA -->
+        <!-- ========================================= -->
+        <LinearLayout android:id="@+id/clCardBuscarFactura" android:layout_width="match_parent" android:layout_height="210dp" android:layout_marginTop="27dp" android:background="@drawable/bg_card" android:elevation="6dp" android:orientation="vertical" android:padding="22dp">
+          <TextView android:id="@+id/tvTituloBuscarFactura" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Buscar factura" android:textColor="@color/texto_oscuro" android:textSize="22sp" android:textStyle="bold"/>
+          <TextView android:id="@+id/tvDescripcionBuscarFactura" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Consulte una factura utilizando su número o identificador." android:textColor="#555555" android:textSize="15sp"/>
+          <TextView android:id="@+id/btnBuscarFactura" style="@style/BotonPrimario" android:layout_width="170dp" android:layout_height="40dp" android:layout_gravity="end" android:layout_marginTop="24dp" android:backgroundTint="@color/color_facturacion" android:text="Buscar factura"/>
+        </LinearLayout>
+        <!-- ========================================= -->
+        <!-- VER FACTURAS -->
+        <!-- ========================================= -->
+        <LinearLayout android:id="@+id/clCardVerFacturas" android:layout_width="match_parent" android:layout_height="210dp" android:layout_marginTop="27dp" android:background="@drawable/bg_card" android:elevation="6dp" android:orientation="vertical" android:padding="22dp">
+          <TextView android:id="@+id/tvTituloVerFacturas" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Ver facturas" android:textColor="@color/texto_oscuro" android:textSize="22sp" android:textStyle="bold"/>
+          <TextView android:id="@+id/tvDescripcionVerFacturas" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Consulte las facturas generadas en el sistema." android:textColor="#555555" android:textSize="15sp"/>
+          <TextView android:id="@+id/btnVerFacturas" style="@style/BotonPrimario" android:layout_width="170dp" android:layout_height="40dp" android:layout_gravity="end" android:layout_marginTop="24dp" android:backgroundTint="@color/color_facturacion" android:text="Ver facturas"/>
+        </LinearLayout>
+      </LinearLayout>
+      <!-- Aquí termina tu contenido desplazable -->
+    </ScrollView>
+
+
+    <!-- ========================================= -->
+    <!-- BARRA SUPERIOR -->
+    <!-- ========================================= -->
+    <include
+        android:id="@+id/clAppBar"
+        layout="@layout/toolbar_superior"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+
+    <!-- ========================================= -->
+    <!-- BOTTOM NAVIGATION REUTILIZADO -->
+    <!-- ========================================= -->
+    <include
+        android:id="@+id/clNavegacionBar"
+        layout="@layout/bottom_nav_bar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+
+    <!-- Popup del avatar -->
+    <include
+        android:id="@+id/popupMenuAvatar"
+        layout="@layout/popup_menu_avatar"
+        android:layout_width="170dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="79dp"
+        android:layout_marginEnd="16dp"
+        android:visibility="gone"
+        android:elevation="20dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+
+  </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+  <!-- ========================================= -->
+  <!-- MENÚ LATERAL DEL DRAWER -->
+  <!-- ========================================= -->
+  <include
+      android:id="@+id/drawerMenuLateral"
+      layout="@layout/activity_menu_lateral"
+      android:layout_width="320dp"
+      android:layout_height="match_parent"
+      android:layout_gravity="start" />
+
+
+</androidx.drawerlayout.widget.DrawerLayout>

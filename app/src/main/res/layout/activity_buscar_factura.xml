@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/drawerLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:fitsSystemWindows="true">
+
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/blanco">
+
+
+    <!-- TOP BAR -->
+
+    <include
+        android:id="@+id/clAppBar"
+        layout="@layout/toolbar_superior"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+
+    <!-- TÍTULO + REGRESAR -->
+
+    <LinearLayout
+        android:id="@+id/clTituloBuscarFactura"
+        android:layout_width="358dp"
+        android:layout_height="39dp"
+        android:layout_marginTop="94dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageView
+            android:id="@+id/btnRegreso"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:contentDescription="Regresar"
+            android:src="@drawable/ic_regresar" />
+
+        <TextView
+            android:id="@+id/tvTituloBuscarFactura"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="9dp"
+            android:text="Buscar factura"
+            android:textColor="@color/texto_oscuro"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+
+    <!-- BUSCADOR -->
+
+    <LinearLayout
+        android:id="@+id/clFormularioBusquedaFactura"
+        android:layout_width="365dp"
+        android:layout_height="141dp"
+        android:layout_marginTop="8dp"
+        android:orientation="vertical"
+        android:padding="13dp"
+        app:layout_constraintTop_toBottomOf="@id/clTituloBuscarFactura"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <EditText
+            android:id="@+id/etIdFactura"
+            style="@style/CampoFormulario"
+            android:layout_width="334dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="4dp"
+            android:hint="Ej: 1"
+            android:importantForAutofill="no"
+            android:inputType="textCapCharacters" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="18dp"
+            android:gravity="end">
+
+            <TextView
+                android:id="@+id/btnBuscarFactura"
+                style="@style/BotonPrimario"
+                android:layout_width="141dp"
+                android:layout_height="40dp"
+                android:backgroundTint="@color/color_facturacion"
+                android:text="Buscar" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+
+    <!-- FACTURA ENCONTRADA -->
+
+    <LinearLayout
+        android:id="@+id/clFacturaEncontrada"
+        android:layout_width="326dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:background="@drawable/bg_card"
+        android:elevation="6dp"
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/clFormularioBusquedaFactura"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:visibility="visible">
+
+        <TextView
+            android:id="@+id/tvTituloFacturaEncontrada"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Información de la factura"
+            android:textColor="@color/texto_oscuro"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvIdFacturaEncontrada"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:textColor="@color/texto_oscuro"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            tools:text="Factura F0001" />
+
+        <TextView
+            android:id="@+id/tvReservaFacturaEncontrada"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:textColor="@color/texto_oscuro"
+            android:textSize="14sp"
+            tools:text="Reserva: RD0001" />
+
+        <TextView
+            android:id="@+id/tvClienteFacturaEncontrada"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="@color/texto_oscuro"
+            android:textSize="14sp"
+            tools:text="Cliente: Juan Pérez" />
+
+        <TextView
+            android:id="@+id/tvHabitacionFacturaEncontrada"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="@color/texto_oscuro"
+            android:textSize="14sp"
+            tools:text="Habitación: H203" />
+
+        <TextView
+            android:id="@+id/tvFechaFacturaEncontrada"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="@color/texto_oscuro"
+            android:textSize="14sp"
+            tools:text="Fecha: 17/08/2026" />
+
+        <TextView
+            android:id="@+id/tvTotalFacturaEncontrada"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:textColor="@color/color_facturacion"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            tools:text="Total: $149.99" />
+
+    </LinearLayout>
+
+
+    <!-- BOTTOM NAV -->
+
+    <include
+        android:id="@+id/clNavegacionBar"
+        layout="@layout/bottom_nav_bar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.drawerlayout.widget.DrawerLayout  >

@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/blanco">
+  <!-- ========================================= -->
+  <!-- ENCABEZADO -->
+  <!-- ========================================= -->
+  <LinearLayout android:id="@+id/clEncabezadoMenu" android:layout_width="0dp" android:layout_height="106dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="22dp" android:paddingTop="20dp" android:paddingEnd="22dp" android:paddingBottom="20dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
+    <ImageView android:id="@+id/btnCerrarMenu" android:layout_width="22dp" android:layout_height="22dp" android:contentDescription="Cerrar menú" android:src="@drawable/ic_regresar"/>
+    <TextView android:id="@+id/tvTituloHotel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="18dp" android:text="@string/app_name" android:textColor="@color/texto_oscuro" android:textSize="22sp" android:textStyle="bold"/>
+  </LinearLayout>
+  <!-- LÍNEA -->
+  <View android:id="@+id/divisorSuperior" android:layout_width="0dp" android:layout_height="1dp" android:background="#22000000" app:layout_constraintTop_toBottomOf="@id/clEncabezadoMenu" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"/>
+  <!-- ========================================= -->
+  <!-- CONSULTAS -->
+  <!-- ========================================= -->
+  <LinearLayout android:id="@+id/llConsultas" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" app:layout_constraintTop_toBottomOf="@id/divisorSuperior" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
+    <!-- TÍTULO -->
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="22dp" android:paddingTop="22dp" android:paddingEnd="22dp" android:paddingBottom="14dp" android:text="Consultas rápidas" android:textColor="@color/texto_oscuro" android:textSize="16sp" android:textStyle="bold"/>
+    <!-- HABITACIONES RESERVADAS -->
+    <TextView android:id="@+id/btnHabitacionesReservadas" android:layout_width="match_parent" android:layout_height="56dp" android:gravity="center_vertical" android:paddingStart="22dp" android:paddingEnd="22dp" android:text="Habitaciones reservadas" android:textColor="@color/texto_oscuro" android:textSize="16sp"/>
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="22dp" android:background="#16000000"/>
+    <!-- FACTURACIÓN RECIENTE -->
+    <TextView android:id="@+id/btnFacturacionReciente" android:layout_width="match_parent" android:layout_height="56dp" android:gravity="center_vertical" android:paddingStart="22dp" android:paddingEnd="22dp" android:text="Facturación reciente" android:textColor="@color/texto_oscuro" android:textSize="16sp"/>
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="22dp" android:background="#16000000"/>
+    <!-- CLIENTES HOSPEDADOS -->
+   </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Hotel Sol y Descanso</string>
+    <string name="hotel_nsol_y_descanso">HOTEL\nSOL Y DESCANSO</string>
+    <string name="ingrese_sus_datos">Ingrese sus datos</string>
+    <string name="identificacion">Identificación</string>
+    <string name="hint_identificacion">Ej: 0987654321</string>
+    <string name="hint_contraseña">Contraseña</string>
+    <string name="hint_ingresar_contra">Ingrese su contraseña</string>
+    <string name="hint_iniciar_sesion">INICIAR SESIÓN</string>
+    <string name="numero_habitaciones_disponibles">100</string>
+    <string name="habitaciones_disponibles">Habitaciones Disponibles</string>
+    <string name="numero_clientes_registrados">100</string>
+    <string name="clientes_registrados">Clientes Registrados</string>
+    <string name="numero_reservas_registradas">100</string>
+    <string name="reservas_activas">Reservas Activas</string>
+</resources>

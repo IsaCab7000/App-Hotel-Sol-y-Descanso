@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:id="@+id/drawerLayout" android:layout_width="match_parent" android:layout_height="match_parent" android:fitsSystemWindows="true">
+  <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/blanco">
+    <!-- TOP BAR -->
+    <include android:id="@+id/clAppBar" layout="@layout/toolbar_superior" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"/>
+    <!-- TÍTULO -->
+    <LinearLayout android:id="@+id/clTituloEditarPerfil" android:layout_width="358dp" android:layout_height="39dp" android:layout_marginTop="94dp" android:gravity="center_vertical" android:orientation="horizontal" app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
+      <ImageView android:id="@+id/btnRegreso" android:layout_width="18dp" android:layout_height="18dp" android:contentDescription="Regresar" android:src="@drawable/ic_regresar"/>
+      <TextView android:id="@+id/tvTituloEditarPerfil" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="9dp" android:text="Editar perfil" android:textColor="@color/texto_oscuro" android:textSize="24sp" android:textStyle="bold"/>
+    </LinearLayout>
+    <!-- FORMULARIO -->
+    <LinearLayout android:id="@+id/clFormularioPerfil" android:layout_width="303dp" android:layout_height="wrap_content" android:layout_marginTop="28dp" android:background="@drawable/bg_contenedor_formulario" android:orientation="vertical" android:padding="19dp" app:layout_constraintTop_toBottomOf="@id/clTituloEditarPerfil" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
+      <!-- NOMBRE -->
+      <TextView android:layout_width="match_parent" android:layout_height="24dp" android:text="Nombre:" android:textColor="@color/texto_oscuro" android:textSize="16sp"/>
+      <EditText android:id="@+id/etNombrePerfil" style="@style/CampoFormulario" android:layout_width="match_parent" android:layout_height="42dp" android:hint="Nombre" tools:text="Julio"/>
+      <!-- CORREO -->
+      <TextView android:layout_width="match_parent" android:layout_height="24dp" android:layout_marginTop="15dp" android:text="Correo:" android:textColor="@color/texto_oscuro" android:textSize="16sp"/>
+      <EditText android:id="@+id/etCorreoPerfil" style="@style/CampoFormulario" android:layout_width="match_parent" android:layout_height="42dp" android:hint="Correo electrónico" android:inputType="textEmailAddress" tools:text="usuario@correo.com"/>
+      <!-- USUARIO -->
+      <TextView android:layout_width="match_parent" android:layout_height="24dp" android:layout_marginTop="15dp" android:text="Usuario:" android:textColor="@color/texto_oscuro" android:textSize="16sp"/>
+      <EditText android:id="@+id/etUsuarioPerfil" style="@style/CampoFormulario" android:layout_width="match_parent" android:layout_height="42dp" android:hint="Usuario" tools:text="admin01"/>
+      <!-- CONTRASEÑA -->
+      <TextView android:layout_width="match_parent" android:layout_height="24dp" android:layout_marginTop="15dp" android:text="Nueva contraseña:" android:textColor="@color/texto_oscuro" android:textSize="16sp"/>
+      <EditText android:id="@+id/etNuevaContrasena" style="@style/CampoFormulario" android:layout_width="match_parent" android:layout_height="42dp" android:hint="Opcional" android:inputType="textPassword"/>
+      <!-- GUARDAR -->
+      <TextView android:id="@+id/btnGuardarPerfil" style="@style/BotonPrimario" android:layout_width="160dp" android:layout_height="40dp" android:layout_gravity="end" android:layout_marginTop="24dp" android:text="Guardar cambios"/>
+    </LinearLayout>
+    <!-- BOTTOM NAV -->
+    <include android:id="@+id/clNavegacionBar" layout="@layout/bottom_nav_bar" android:layout_width="0dp" android:layout_height="wrap_content" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintBottom_toBottomOf="parent"/>
+    <!-- Popup del avatar -->
+    <include android:id="@+id/popupMenuAvatar" layout="@layout/popup_menu_avatar" android:layout_width="170dp" android:layout_height="wrap_content" android:layout_marginTop="79dp" android:layout_marginEnd="16dp" android:visibility="gone" android:elevation="20dp" app:layout_constraintTop_toTopOf="parent" app:layout_constraintEnd_toEndOf="parent"/>
+  </androidx.constraintlayout.widget.ConstraintLayout>
+  <!-- Menú lateral real del DrawerLayout -->
+  <include android:id="@+id/drawerMenuLateral" layout="@layout/activity_menu_lateral" android:layout_width="320dp" android:layout_height="match_parent" android:layout_gravity="start"/>
+</androidx.drawerlayout.widget.DrawerLayout>

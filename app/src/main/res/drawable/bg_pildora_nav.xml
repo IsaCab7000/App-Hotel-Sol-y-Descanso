@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <!-- Color rojo oscuro de la píldora principal -->
+    <solid android:color="#5C0404" />
+
+    <!-- Bordes redondeados -->
+    <corners android:radius="30dp" />
+
+    <!-- Borde fino gris -->
+    <stroke
+        android:width="1dp"
+        android:color="#747474" />
+
+</shape>

@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:id="@+id/drawerLayout" android:layout_width="match_parent" android:layout_height="match_parent" android:fitsSystemWindows="true">
+  <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/blanco">
+    <!-- ========================================= -->
+    <!-- TOP BAR REUTILIZADO -->
+    <!-- ========================================= -->
+    <include android:id="@+id/clAppBar" layout="@layout/toolbar_superior" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"/>
+    <!-- ========================================= -->
+    <!-- TÍTULO + REGRESAR -->
+    <!-- ========================================= -->
+    <LinearLayout android:id="@+id/clTituloCancelarReserva" android:layout_width="358dp" android:layout_height="39dp" android:layout_marginTop="94dp" android:gravity="center_vertical" android:orientation="horizontal" app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
+      <ImageView android:id="@+id/btnRegreso" android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_regresar" android:contentDescription="Regresar"/>
+      <TextView android:id="@+id/tvTituloCancelarReserva" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="9dp" android:text="Cancelar una reserva" android:textColor="@color/texto_oscuro" android:textSize="24sp" android:textStyle="bold"/>
+    </LinearLayout>
+    <!-- ========================================= -->
+    <!-- BUSCAR CLIENTE -->
+    <!-- ========================================= -->
+    <LinearLayout android:id="@+id/clFormularioBusqueda" android:layout_width="365dp" android:layout_height="141dp" android:layout_marginStart="16dp" android:layout_marginTop="8dp" android:layout_marginEnd="16dp" android:orientation="vertical" android:padding="13dp" app:layout_constraintTop_toBottomOf="@id/clTituloCancelarReserva" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHorizontal_bias="1.0">
+      <EditText android:id="@+id/etIdentificacion" style="@style/CampoFormulario" android:layout_width="334dp" android:layout_height="42dp" android:layout_marginTop="4dp" android:hint="@string/hint_identificacion" android:importantForAutofill="no" android:inputType="number"/>
+      <LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="18dp" android:gravity="end">
+        <TextView android:id="@+id/btnBuscarReservasActivas" style="@style/BotonPrimario" android:layout_width="141dp" android:layout_height="40dp" android:text="Buscar Reserva"/>
+      </LinearLayout>
+    </LinearLayout>
+    <!-- ========================================= -->
+    <!-- TÍTULO DE LA LISTA -->
+    <!-- ========================================= -->
+    <TextView android:id="@+id/tvReservasActuales" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="20dp" android:layout_marginTop="8dp" android:layout_marginEnd="20dp" android:text="Reservas actuales" android:textColor="@color/texto_oscuro" android:textSize="16sp" android:textStyle="bold" app:layout_constraintTop_toBottomOf="@id/clFormularioBusqueda" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"/>
+    <!-- ========================================= -->
+    <!-- RESERVAS ACTIVAS DEL CLIENTE -->
+    <!-- ========================================= -->
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvReservasActivas" android:layout_width="0dp" android:layout_height="0dp" android:layout_marginStart="17dp" android:layout_marginTop="12dp" android:layout_marginEnd="17dp" android:clipToPadding="false" android:paddingBottom="20dp" app:layout_constraintTop_toBottomOf="@id/tvReservasActuales" app:layout_constraintBottom_toTopOf="@id/clNavegacionBar" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" tools:listitem="@layout/item_cancelar_reserva"/>
+    <TextView android:id="@+id/tvSinReservasActivas" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="30dp" android:layout_marginTop="30dp" android:layout_marginEnd="30dp" android:gravity="center" android:text="Este cliente no tiene reservas actuales." android:textColor="#777777" android:textSize="15sp" android:visibility="gone" app:layout_constraintTop_toBottomOf="@id/tvReservasActuales" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"/>
+    <!-- ========================================= -->
+    <!-- BOTTOM NAV REUTILIZADO -->
+    <!-- ========================================= -->
+    <include android:id="@+id/clNavegacionBar" layout="@layout/bottom_nav_bar" android:layout_width="0dp" android:layout_height="wrap_content" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintBottom_toBottomOf="parent"/>
+    <!-- Popup del avatar -->
+    <include android:id="@+id/popupMenuAvatar" layout="@layout/popup_menu_avatar" android:layout_width="170dp" android:layout_height="wrap_content" android:layout_marginTop="79dp" android:layout_marginEnd="16dp" android:visibility="gone" android:elevation="20dp" app:layout_constraintTop_toTopOf="parent" app:layout_constraintEnd_toEndOf="parent"/>
+  </androidx.constraintlayout.widget.ConstraintLayout>
+  <!-- Menú lateral real del DrawerLayout -->
+  <include android:id="@+id/drawerMenuLateral" layout="@layout/activity_menu_lateral" android:layout_width="320dp" android:layout_height="match_parent" android:layout_gravity="start"/>
+</androidx.drawerlayout.widget.DrawerLayout>

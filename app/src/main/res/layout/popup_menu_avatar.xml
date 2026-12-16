@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_popup_avatar" android:paddingHorizontal="9dp" android:paddingVertical="14dp">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+      <TextView android:id="@+id/tvNombreUsuario" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/blanco" android:textSize="10sp" android:textStyle="bold" tools:text="Nombre"/>
+      <TextView android:id="@+id/tvCargo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/blanco" android:textSize="8sp" tools:text="Cargo"/>
+    </LinearLayout>
+    <ImageView android:id="@+id/imgAvatarPopup" android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/imgavatar"/>
+  </LinearLayout>
+  <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginVertical="8dp" android:background="#33FFFFFF"/>
+  <LinearLayout android:id="@+id/btnEditarPerfil" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingVertical="4dp">
+    <ImageView android:layout_width="13dp" android:layout_height="14dp" android:importantForAccessibility="no" android:src="@drawable/ic_editar_perfil" tools:ignore="ContentDescription"/>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="13dp" android:text="Editar Perfil" android:textColor="@color/blanco" android:textSize="10sp"/>
+  </LinearLayout>
+  <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginVertical="8dp" android:background="#33FFFFFF"/>
+  <LinearLayout android:id="@+id/btnRevisarReservas" android:layout_width="wrap_content" android:layout_height="wrap_content" android:importantForAccessibility="no" android:orientation="horizontal" android:gravity="center_vertical" android:paddingVertical="4dp">
+    <ImageView android:layout_width="12dp" android:layout_height="15dp" android:src="@drawable/ic_reservas" tools:ignore="ContentDescription"/>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="14dp" android:text="Reservas" android:textColor="@color/blanco" android:textSize="10sp"/>
+  </LinearLayout>
+  <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginVertical="8dp" android:background="#33FFFFFF"/>
+  <LinearLayout android:id="@+id/btnRevisarHabitaciones" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingVertical="4dp">
+    <ImageView android:layout_width="13dp" android:layout_height="14dp" android:src="@drawable/ic_habitaciones"/>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="13dp" android:text="Habitaciones" android:textColor="@color/blanco" android:textSize="10sp"/>
+  </LinearLayout>
+  <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginVertical="8dp" android:background="#33FFFFFF"/>
+  <LinearLayout android:id="@+id/btnRevisarFacturas" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingVertical="4dp">
+    <ImageView android:layout_width="9dp" android:layout_height="17dp" android:src="@drawable/ic_facturas"/>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:text="Facturas" android:textColor="@color/blanco" android:textSize="10sp"/>
+  </LinearLayout>
+  <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginVertical="8dp" android:background="#33FFFFFF"/>
+  <LinearLayout android:id="@+id/btnCerrarSesion" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center" android:paddingVertical="4dp">
+    <ImageView android:layout_width="12dp" android:layout_height="12dp" android:src="@drawable/ic_cerrar_sesion"/>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:text="Cerrar Sesión" android:textColor="@color/rojo_cerrar_sesion" android:textSize="10sp" android:textStyle="bold"/>
+  </LinearLayout>
+</LinearLayout>

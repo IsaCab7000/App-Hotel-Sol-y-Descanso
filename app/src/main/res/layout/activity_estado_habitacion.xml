@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:id="@+id/drawerLayout" android:layout_width="match_parent" android:layout_height="match_parent" android:fitsSystemWindows="true">
+  <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/blanco">
+    <!-- ========================================= -->
+    <!-- TOP BAR -->
+    <!-- ========================================= -->
+    <include android:id="@+id/clAppBar" layout="@layout/toolbar_superior" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"/>
+    <!-- ========================================= -->
+    <!-- TÍTULO + REGRESAR -->
+    <!-- ========================================= -->
+    <LinearLayout android:id="@+id/clTituloEstadoHabitacion" android:layout_width="358dp" android:layout_height="39dp" android:layout_marginTop="94dp" android:gravity="center_vertical" android:orientation="horizontal" app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
+      <ImageView android:id="@+id/btnRegreso" android:layout_width="18dp" android:layout_height="18dp" android:contentDescription="Regresar" android:src="@drawable/ic_regresar"/>
+      <TextView android:id="@+id/tvTituloEstadoHabitacion" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="9dp" android:text="Estado de habitación" android:textColor="@color/texto_oscuro" android:textSize="24sp" android:textStyle="bold"/>
+    </LinearLayout>
+    <!-- ========================================= -->
+    <!-- BUSCAR HABITACIÓN -->
+    <!-- ========================================= -->
+    <LinearLayout android:id="@+id/clBuscarHabitacion" android:layout_width="365dp" android:layout_height="141dp" android:layout_marginStart="16dp" android:layout_marginTop="8dp" android:layout_marginEnd="16dp" android:orientation="vertical" android:padding="13dp" app:layout_constraintTop_toBottomOf="@id/clTituloEstadoHabitacion" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHorizontal_bias="1.0">
+
+      <EditText
+          android:id="@+id/etNumeroHabitacion"
+          style="@style/CampoFormulario"
+          android:layout_width="334dp"
+          android:layout_height="48dp"
+          android:layout_marginTop="4dp"
+          android:hint="Ej: H203"
+          android:importantForAutofill="no"
+          android:inputType="textCapCharacters" />
+      <LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="18dp" android:gravity="end">
+        <TextView android:id="@+id/btnBuscarHabitacion" style="@style/BotonPrimario" android:layout_width="141dp" android:layout_height="40dp" android:backgroundTint="@color/color_habitaciones" android:text="Buscar"/>
+      </LinearLayout>
+    </LinearLayout>
+    <!-- ========================================= -->
+    <!-- DATOS + ESTADO -->
+    <!-- ========================================= -->
+    <LinearLayout android:id="@+id/clDatosEstadoHabitacion" android:layout_width="303dp" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:background="@drawable/bg_contenedor_formulario" android:orientation="vertical" android:padding="19dp" android:visibility="gone" app:layout_constraintTop_toBottomOf="@id/clBuscarHabitacion" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
+      <!-- NÚMERO -->
+      <TextView android:layout_width="match_parent" android:layout_height="24dp" android:text="Número:" android:textColor="#424242" android:textSize="16sp"/>
+      <TextView android:id="@+id/tvNumeroHabitacion" android:layout_width="match_parent" android:layout_height="42dp" android:background="@drawable/bg_input" android:gravity="center_vertical" android:paddingStart="16dp" android:paddingEnd="16dp" android:textColor="@color/texto_oscuro" android:textSize="16sp" tools:text="H203"/>
+      <!-- TIPO -->
+      <TextView android:layout_width="match_parent" android:layout_height="24dp" android:layout_marginTop="15dp" android:text="Tipo:" android:textColor="#424242" android:textSize="16sp"/>
+      <TextView android:id="@+id/tvTipoHabitacion" android:layout_width="match_parent" android:layout_height="42dp" android:background="@drawable/bg_input" android:gravity="center_vertical" android:paddingStart="16dp" android:paddingEnd="16dp" android:textColor="@color/texto_oscuro" android:textSize="16sp" tools:text="Doble"/>
+      <!-- CAPACIDAD -->
+      <TextView android:layout_width="match_parent" android:layout_height="24dp" android:layout_marginTop="15dp" android:text="Capacidad:" android:textColor="#424242" android:textSize="16sp"/>
+      <TextView android:id="@+id/tvCapacidadHabitacion" android:layout_width="match_parent" android:layout_height="42dp" android:background="@drawable/bg_input" android:gravity="center_vertical" android:paddingStart="16dp" android:paddingEnd="16dp" android:textColor="@color/texto_oscuro" android:textSize="16sp" tools:text="2 personas"/>
+      <!-- ESTADO -->
+      <TextView android:layout_width="match_parent" android:layout_height="24dp" android:layout_marginTop="15dp" android:text="Estado:" android:textColor="#424242" android:textSize="16sp"/>
+      <Spinner android:id="@+id/spEstadoHabitacion" android:layout_width="match_parent" android:layout_height="42dp" android:background="@drawable/bg_input" android:paddingStart="16dp" android:paddingEnd="16dp" android:textColor="#424242"    />
+      <!-- GUARDAR CAMBIOS -->
+      <TextView android:id="@+id/btnGuardarEstado" style="@style/BotonPrimario" android:layout_width="170dp" android:layout_height="40dp" android:layout_gravity="end" android:layout_marginTop="24dp" android:backgroundTint="@color/color_habitaciones" android:text="Guardar cambios"/>
+    </LinearLayout>
+    <!-- ========================================= -->
+    <!-- BOTTOM NAV -->
+    <!-- ========================================= -->
+    <include android:id="@+id/clNavegacionBar" layout="@layout/bottom_nav_bar" android:layout_width="0dp" android:layout_height="wrap_content" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintBottom_toBottomOf="parent"/>
+    <!-- Popup del avatar -->
+    <include android:id="@+id/popupMenuAvatar" layout="@layout/popup_menu_avatar" android:layout_width="170dp" android:layout_height="wrap_content" android:layout_marginTop="79dp" android:layout_marginEnd="16dp" android:visibility="gone" android:elevation="20dp" app:layout_constraintTop_toTopOf="parent" app:layout_constraintEnd_toEndOf="parent"/>
+  </androidx.constraintlayout.widget.ConstraintLayout>
+  <!-- Menú lateral real del DrawerLayout -->
+  <include android:id="@+id/drawerMenuLateral" layout="@layout/activity_menu_lateral" android:layout_width="320dp" android:layout_height="match_parent" android:layout_gravity="start"/>
+</androidx.drawerlayout.widget.DrawerLayout>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="14dp"
+    android:background="@drawable/bg_card"
+    android:elevation="6dp"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:id="@+id/tvIdReserva"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Reserva R001"
+        android:textColor="@color/texto_oscuro"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvHabitacion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Habitación: 203"
+        android:textColor="@color/texto_oscuro"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/tvFechaEntrada"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="Entrada: 17/08/2026"
+        android:textColor="@color/texto_oscuro"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/tvFechaSalida"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="Salida: 20/08/2026"
+        android:textColor="@color/texto_oscuro"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/tvEstadoReserva"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="Estado: ACTIVA"
+        android:textColor="@color/texto_oscuro"
+        android:textSize="14sp" />
+
+</LinearLayout>

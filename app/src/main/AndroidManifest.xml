@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.HotelSolYDescanso">
+
+        <activity android:name=".RegistroActivity" android:exported="false" />
+        <activity android:name=".LoginActivity" android:exported="false" />
+        <activity android:name=".HomeActivity" android:exported="false" />
+        <activity android:name=".ReservasActivity" android:exported="false" />
+        <activity android:name=".RealizarReservaActivity" android:exported="false" />
+        <activity android:name=".BuscarReservaActivity" android:exported="false" />
+        <activity android:name=".CancelarReservasActivity" android:exported="false" />
+        <activity android:name=".HabitacionesActivity" android:exported="false" />
+        <activity android:name=".VerHabitacionesActivity" android:exported="false" />
+        <activity android:name=".BuscarHabitacionActivity" android:exported="false" />
+        <activity android:name=".RegistrarHabitacionActivity" android:exported="false" />
+        <activity android:name=".Estadohabitacionactivity" android:exported="false" />
+        <activity android:name=".FacturasActivity" android:exported="false" />
+        <activity android:name=".GenerarFacturaActivity" android:exported="false" />
+        <activity android:name=".VerFacturasActivity" android:exported="false" />
+        <activity android:name=".EditarPerfilActivity" android:exported="false" />
+        <activity android:name=".MainActivity" android:exported="false" />
+        <activity
+            android:name=".SplashActivity"
+            android:exported="true">
+
+            <intent-filter>
+
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+
+            </intent-filter>
+
+        </activity>
+
+    </application>
+
+</manifest>

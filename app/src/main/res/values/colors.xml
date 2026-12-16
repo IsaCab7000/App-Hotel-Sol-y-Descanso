@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="rojo_principal">#9C2121</color>
+    <color name="rojo_oscuro">#7A1A12</color>
+    <color name="texto_label">#424242</color>
+    <color name="texto_placeholder">#ABABAB</color>
+    <color name="borde_input">#A6A6A6</color>
+    <color name="blanco">#FFFFFF</color>
+    <color name="rojo_claro_seleccionado">#B71C1C</color>
+    <color name="azul_card">#073D6C</color>
+    <color name="morado_card">#381E72</color>
+    <color name="texto_oscuro">#1E1E1E</color>
+    <color name="popup_fondo">#302020</color>
+    <color name="rojo_cerrar_sesion">#FF383B</color>
+    <color name="nav_fondo">#5C0404</color>
+    <color name="nav_borde">#747474</color>
+    <color name="color_habitaciones">#5B5AAE</color>
+    <color name="color_facturacion">#292929</color>
+</resources>

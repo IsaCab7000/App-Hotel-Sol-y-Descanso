@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:id="@+id/drawerLayout" android:layout_width="match_parent" android:layout_height="match_parent" android:fitsSystemWindows="true">
+  <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/blanco">
+    <!-- ========================================= -->
+    <!-- TOP BAR REUTILIZADO -->
+    <!-- ========================================= -->
+    <include android:id="@+id/clAppBar" layout="@layout/toolbar_superior" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"/>
+    <!-- ========================================= -->
+    <!-- TÍTULO + REGRESAR -->
+    <!-- ========================================= -->
+    <LinearLayout android:id="@+id/clTituloBuscarHabitacion" android:layout_width="358dp" android:layout_height="39dp" android:layout_marginTop="94dp" android:gravity="center_vertical" android:orientation="horizontal" app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
+      <ImageView android:id="@+id/btnRegreso" android:layout_width="18dp" android:layout_height="18dp" android:contentDescription="Regresar" android:src="@drawable/ic_regresar"/>
+      <TextView android:id="@+id/tvTituloBuscarHabitacion" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="9dp" android:text="Buscar una habitación" android:textColor="@color/texto_oscuro" android:textSize="24sp" android:textStyle="bold"/>
+    </LinearLayout>
+    <!-- ========================================= -->
+    <!-- FORMULARIO DE BÚSQUEDA -->
+    <!-- ========================================= -->
+    <LinearLayout android:id="@+id/clFormularioBusqueda" android:layout_width="365dp" android:layout_height="141dp" android:layout_marginStart="16dp" android:layout_marginTop="8dp" android:layout_marginEnd="16dp" android:orientation="vertical" android:padding="13dp" app:layout_constraintTop_toBottomOf="@id/clTituloBuscarHabitacion" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHorizontal_bias="1.0">
+      <EditText android:id="@+id/etNumeroHabitacion" style="@style/CampoFormulario" android:layout_width="334dp" android:layout_height="48dp" android:layout_marginTop="4dp" android:hint="Ej: H203" android:importantForAutofill="no" android:inputType="textCapCharacters"/>
+      <LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="18dp" android:gravity="end">
+        <TextView android:id="@+id/btnBuscarHabitacion" style="@style/BotonPrimario" android:layout_width="141dp" android:layout_height="40dp" android:backgroundTint="@color/color_habitaciones" android:text="Buscar"/>
+      </LinearLayout>
+    </LinearLayout>
+    <!-- ========================================= -->
+    <!-- DATOS DE LA HABITACIÓN -->
+    <!-- ========================================= -->
+    <!-- ========================================= -->
+    <!-- HABITACIÓN ENCONTRADA -->
+    <!-- ========================================= -->
+    <LinearLayout android:id="@+id/clDatosHabitacion" android:layout_width="326dp" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:background="@drawable/bg_card" android:elevation="6dp" android:orientation="vertical" android:padding="20dp" android:visibility="gone" app:layout_constraintTop_toBottomOf="@id/clFormularioBusqueda" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
+      <TextView android:id="@+id/tvTituloHabitacionEncontrada" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Información de la habitación" android:textColor="@color/texto_oscuro" android:textSize="18sp" android:textStyle="bold"/>
+      <TextView android:id="@+id/tvNumeroHabitacion" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:textColor="@color/texto_oscuro" android:textSize="16sp" android:textStyle="bold" tools:text="Habitación H203"/>
+      <TextView android:id="@+id/tvTipoHabitacion" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:textColor="@color/texto_oscuro" android:textSize="14sp" tools:text="Tipo: Doble"/>
+      <TextView android:id="@+id/tvCapacidadHabitacion" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textColor="@color/texto_oscuro" android:textSize="14sp" tools:text="Capacidad: 2 personas"/>
+      <TextView android:id="@+id/tvEstadoHabitacion" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textColor="@color/color_habitaciones" android:textSize="14sp" android:textStyle="bold" tools:text="Estado: RESERVADA"/>
+    </LinearLayout>
+    <!-- ========================================= -->
+    <!-- MENSAJE SI NO SE ENCUENTRA -->
+    <!-- ========================================= -->
+    <TextView android:id="@+id/tvHabitacionNoEncontrada" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="30dp" android:layout_marginTop="28dp" android:layout_marginEnd="30dp" android:gravity="center" android:text="No se encontró la habitación." android:textColor="#777777" android:textSize="15sp" android:visibility="gone" app:layout_constraintTop_toBottomOf="@id/clFormularioBusqueda" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"/>
+    <!-- ========================================= -->
+    <!-- BOTTOM NAVIGATION -->
+    <!-- ========================================= -->
+    <include android:id="@+id/clNavegacionBar" layout="@layout/bottom_nav_bar" android:layout_width="0dp" android:layout_height="wrap_content" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintBottom_toBottomOf="parent"/>
+    <!-- Popup del avatar -->
+    <include android:id="@+id/popupMenuAvatar" layout="@layout/popup_menu_avatar" android:layout_width="170dp" android:layout_height="wrap_content" android:layout_marginTop="79dp" android:layout_marginEnd="16dp" android:visibility="gone" android:elevation="20dp" app:layout_constraintTop_toTopOf="parent" app:layout_constraintEnd_toEndOf="parent"/>
+  </androidx.constraintlayout.widget.ConstraintLayout>
+  <!-- Menú lateral real del DrawerLayout -->
+  <include android:id="@+id/drawerMenuLateral" layout="@layout/activity_menu_lateral" android:layout_width="320dp" android:layout_height="match_parent" android:layout_gravity="start"/>
+</androidx.drawerlayout.widget.DrawerLayout>

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="16dp"
+    android:background="@drawable/bg_card"
+    android:elevation="6dp"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+
+    <!-- ID FACTURA -->
+
+    <TextView
+        android:id="@+id/tvIdFactura"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/texto_oscuro"
+        android:textSize="17sp"
+        android:textStyle="bold"
+        tools:text="Factura F0001" />
+
+
+    <!-- RESERVA -->
+
+    <TextView
+        android:id="@+id/tvReservaFactura"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:textColor="@color/texto_oscuro"
+        android:textSize="14sp"
+        tools:text="Reserva: RD0001" />
+
+
+    <!-- CLIENTE -->
+
+    <TextView
+        android:id="@+id/tvClienteFactura"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textColor="@color/texto_oscuro"
+        android:textSize="14sp"
+        tools:text="Cliente: Juan Pérez" />
+
+
+    <!-- HABITACIÓN -->
+
+    <TextView
+        android:id="@+id/tvHabitacionFactura"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textColor="@color/texto_oscuro"
+        android:textSize="14sp"
+        tools:text="Habitación: H203" />
+
+
+    <!-- FECHA -->
+
+    <TextView
+        android:id="@+id/tvFechaFactura"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textColor="@color/texto_oscuro"
+        android:textSize="14sp"
+        tools:text="Fecha: 17/08/2026" />
+
+
+    <!-- TOTAL -->
+
+    <TextView
+        android:id="@+id/tvTotalFactura"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:textColor="@color/color_facturacion"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        tools:text="Total: $149.99" />
+
+
+    <!-- VER DETALLE -->
+
+    <TextView
+        android:id="@+id/btnVerDetalleFactura"
+        style="@style/BotonPrimario"
+        android:layout_width="140dp"
+        android:layout_height="40dp"
+        android:layout_gravity="end"
+        android:layout_marginTop="18dp"
+        android:backgroundTint="@color/color_facturacion"
+        android:text="Ver detalle" />
+
+
+</LinearLayout>

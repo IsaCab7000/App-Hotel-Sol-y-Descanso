@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="107dp"
+    android:layout_gravity="bottom"
+    android:background="@drawable/bg_resplandor_nav">
+
+    <!-- Píldora Roja de Figma -->
+    <LinearLayout
+        android:layout_width="317dp"
+        android:layout_height="61dp"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_pildora_nav"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:weightSum="4">
+
+        <!-- Ícono 1: Home -->
+        <FrameLayout
+            android:id="@+id/btnNavHome"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="Inicio">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_home"
+                android:contentDescription="Inicio"
+                app:tint="@color/blanco" />
+        </FrameLayout>
+
+        <!-- Ícono 2: Reservas -->
+        <FrameLayout
+            android:id="@+id/btnNavReservas"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="Reservas">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_reservas"
+                android:contentDescription="Reservas"
+                app:tint="@color/blanco" />
+        </FrameLayout>
+
+        <!-- Ícono 3: Habitaciones -->
+        <FrameLayout
+            android:id="@+id/btnNavHabitaciones"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="Habitaciones">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_habitaciones"
+                android:contentDescription="Habitaciones"
+                app:tint="@color/blanco" />
+        </FrameLayout>
+
+        <!-- Ícono 4: Pagos -->
+        <FrameLayout
+            android:id="@+id/btnNavPagos"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="Pagos y Facturas">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_facturas"
+                android:contentDescription="Pagos y Facturas"
+                app:tint="@color/blanco" />
+        </FrameLayout>
+
+    </LinearLayout>
+
+</FrameLayout>

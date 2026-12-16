@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="wrap_content" android:fillViewport="true">
+  <LinearLayout android:id="@+id/clPagoExitoso" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_card_blanco_borde" android:gravity="center_horizontal" android:orientation="vertical" android:paddingStart="28dp" android:paddingTop="28dp" android:paddingEnd="28dp" android:paddingBottom="24dp">
+    <!-- ICONO DE ÉXITO -->
+    <ImageView android:id="@+id/imgPagoExitoso" android:layout_width="64dp" android:layout_height="64dp" android:contentDescription="Pago realizado correctamente" android:src="@drawable/ic_pago_exitoso"/>
+    <!-- TÍTULO -->
+    <TextView android:id="@+id/tvTituloPagoExitoso" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22dp" android:gravity="center" android:text="¡Pago realizado con éxito!" android:textColor="#00A63E" android:textSize="23sp" android:textStyle="bold"/>
+    <!-- DESCRIPCIÓN -->
+    <TextView android:id="@+id/tvDescripcionPagoExitoso" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center" android:lineSpacingExtra="3dp" android:text="El pago fue procesado correctamente." android:textColor="#717182" android:textSize="15sp"/>
+    <!-- ========================================= -->
+    <!-- RESUMEN -->
+    <!-- ========================================= -->
+    <LinearLayout android:id="@+id/clResumenPago" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:background="@drawable/bg_contenedor_formulario" android:orientation="vertical" android:padding="16dp">
+      <!-- TOTAL -->
+      <LinearLayout android:layout_width="match_parent" android:layout_height="32dp" android:gravity="center_vertical" android:orientation="horizontal">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Total Pagado" android:textColor="#717182" android:textSize="15sp"/>
+        <TextView android:id="@+id/tvTotalPagado" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/texto_oscuro" android:textSize="18sp" android:textStyle="bold" tools:text="$149.99"/>
+      </LinearLayout>
+      <!-- LÍNEA -->
+      <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="8dp" android:layout_marginBottom="8dp" android:background="#1A000000"/>
+      <!-- FACTURA -->
+      <LinearLayout android:layout_width="match_parent" android:layout_height="34dp" android:gravity="center_vertical" android:orientation="horizontal">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Factura" android:textColor="#717182" android:textSize="14sp"/>
+        <TextView android:id="@+id/tvIdFacturaPago" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/texto_oscuro" android:textSize="14sp" android:textStyle="bold" tools:text="F0001"/>
+      </LinearLayout>
+      <!-- RESERVA -->
+      <LinearLayout android:layout_width="match_parent" android:layout_height="34dp" android:gravity="center_vertical" android:orientation="horizontal">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Reserva ID" android:textColor="#717182" android:textSize="14sp"/>
+        <TextView android:id="@+id/tvReservaIdPago" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/texto_oscuro" android:textSize="14sp" tools:text="RD0001"/>
+      </LinearLayout>
+      <!-- HABITACIÓN -->
+      <LinearLayout android:layout_width="match_parent" android:layout_height="34dp" android:gravity="center_vertical" android:orientation="horizontal">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Habitación" android:textColor="#717182" android:textSize="14sp"/>
+        <TextView android:id="@+id/tvHabitacionPago" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/texto_oscuro" android:textSize="14sp" tools:text="H203"/>
+      </LinearLayout>
+      <!-- FECHA -->
+      <LinearLayout android:layout_width="match_parent" android:layout_height="34dp" android:gravity="center_vertical" android:orientation="horizontal">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Fecha" android:textColor="#717182" android:textSize="14sp"/>
+        <TextView android:id="@+id/tvFechaPago" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/texto_oscuro" android:textSize="14sp" tools:text="17/08/2026"/>
+      </LinearLayout>
+    </LinearLayout>
+    <!-- ========================================= -->
+    <!-- CORREO -->
+    <!-- ========================================= -->
+    <LinearLayout android:id="@+id/clFacturaEnviada" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="20dp" android:gravity="center" android:orientation="horizontal" android:paddingStart="10dp" android:paddingEnd="10dp">
+      <ImageView android:layout_width="16dp" android:layout_height="16dp" android:contentDescription="Correo" android:src="@drawable/ic_correo"/>
+      <TextView android:id="@+id/tvFacturaEnviadaCorreo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:textColor="#717182" android:textSize="13sp" tools:text="Factura enviada a @+id/etCorreoReserva"/>
+    </LinearLayout>
+    <!-- ========================================= -->
+    <!-- DESCARGAR -->
+    <!-- ========================================= -->
+    <!-- ========================================= -->
+    <!-- CERRAR -->
+    <!-- ========================================= -->
+    <LinearLayout android:id="@+id/btnDescargarRecibo" android:layout_width="match_parent" android:layout_height="42dp" android:layout_marginTop="24dp" android:background="@drawable/bg_boton_primario" android:backgroundTint="@color/color_facturacion" android:gravity="center" android:orientation="horizontal">
+      <ImageView android:layout_width="17dp" android:layout_height="17dp" android:contentDescription="Descargar recibo" android:src="@drawable/ic_descargar" app:tint="@color/blanco"/>
+      <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="9dp" android:text="Descargar Recibo" android:textColor="@color/blanco" android:textSize="14sp" android:textStyle="bold"/>
+    </LinearLayout>
+    <TextView android:id="@+id/btnCerrarPago" android:layout_width="match_parent" android:layout_height="42dp" android:layout_marginTop="12dp" android:elevation="8dp" android:gravity="center" android:text="Cerrar" android:textColor="@color/texto_oscuro" android:textSize="14sp" android:textStyle="bold"/>
+  </LinearLayout>
+</ScrollView>

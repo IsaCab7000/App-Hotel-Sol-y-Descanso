@@ -1,0 +1,38 @@
+<resources>
+    <!-- Tu tema principal -->
+        <style name="Theme.HotelSolYDescanso" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <!-- Colores principales de tu app -->
+        <item name="colorPrimary">@color/rojo_principal</item>
+
+        <!-- ESTO SOLUCIONA EL TEXTO INVISIBLE AL ESCRIBIR -->
+        <item name="editTextColor">#000000</item> <!-- Texto negro al escribir -->
+        <item name="android:textColorPrimary">#000000</item>
+
+        <!-- Aplica el estilo personalizado SOLO a la barra de navegación -->
+        <item name="bottomNavigationStyle">@style/Widget.App.BottomNavigationView</item>
+        <item name="android:datePickerDialogTheme">@style/Theme.HotelSolYDescanso.DatePicker</item>
+            <item name="android:timePickerDialogTheme">@style/Theme.HotelSolYDescanso.TimePicker</item>
+    </style>
+    <style name="Theme.HotelSolYDescanso.DatePicker"
+        parent="Theme.MaterialComponents.Light.Dialog.Alert">
+
+        <item name="colorAccent">@color/rojo_principal</item>
+        <item name="android:colorAccent">@color/rojo_principal</item>
+        <item name="android:textColorPrimary">#000000</item>
+
+    </style>
+
+
+    <style name="Theme.HotelSolYDescanso.TimePicker"
+        parent="Theme.MaterialComponents.Light.Dialog.Alert">
+
+        <item name="colorAccent">@color/rojo_principal</item>
+        <item name="android:colorAccent">@color/rojo_principal</item>
+        <item name="android:textColorPrimary">#000000</item>
+
+    </style>
+    <!-- Estilo aislado solo para apagar la píldora gris del BottomNav -->
+    <style name="Widget.App.BottomNavigationView" parent="Widget.MaterialComponents.BottomNavigationView">
+        <item name="itemActiveIndicatorStyle">@null</item>
+    </style>
+</resources>

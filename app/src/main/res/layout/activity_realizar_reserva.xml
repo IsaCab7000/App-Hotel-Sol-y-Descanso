@@ -1,0 +1,94 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:id="@+id/drawerLayout" android:layout_width="match_parent" android:layout_height="match_parent" android:fitsSystemWindows="true">
+  <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/blanco">
+    <!-- ========================================= -->
+    <!-- TOP BAR REUTILIZADO -->
+    <!-- ========================================= -->
+    <include android:id="@+id/clAppBar" layout="@layout/toolbar_superior" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"/>
+    <!-- ========================================= -->
+    <!-- CONTENIDO DESPLAZABLE -->
+    <!-- ========================================= -->
+    <ScrollView android:id="@+id/svRealizarReserva" android:layout_width="0dp" android:layout_height="0dp" android:fillViewport="true" android:clipToPadding="false" app:layout_constraintTop_toBottomOf="@id/clAppBar" app:layout_constraintBottom_toTopOf="@id/clNavegacionBar" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
+      <LinearLayout android:id="@+id/llContenidoReserva" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="14dp" android:paddingEnd="14dp" android:paddingTop="14dp" android:paddingBottom="32dp">
+        <!-- ========================================= -->
+        <!-- REGRESAR + TÍTULO -->
+        <!-- ========================================= -->
+        <LinearLayout android:id="@+id/clTituloRealizarReserva" android:layout_width="match_parent" android:layout_height="39dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="12dp">
+          <ImageView android:id="@+id/btnRegreso" android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_regresar" android:contentDescription="Regresar"/>
+          <TextView android:id="@+id/tvTituloRealizarReserva" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="9dp" android:text="Realizar una reserva" android:textColor="@color/texto_oscuro" android:textSize="24sp" android:textStyle="bold"/>
+        </LinearLayout>
+        <!-- ========================================= -->
+        <!-- BUSCAR HABITACIÓN -->
+        <!-- ========================================= -->
+        <LinearLayout android:id="@+id/clBuscarHabitacion" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22dp" android:orientation="vertical" android:padding="13dp">
+          <TextView android:id="@+id/tvLabelHabitacion" android:layout_width="match_parent" android:layout_height="24dp" android:gravity="center_vertical" android:text="Ingrese el número de habitación a reservar:" android:textColor="#424242" android:textSize="13sp"/>
+          <!-- Reutilizamos CampoFormulario -->
+          <EditText android:id="@+id/etNumeroHabitacion" style="@style/CampoFormulario" android:layout_width="242dp" android:layout_height="42dp" android:hint="Ej: H001" android:importantForAutofill="no" android:inputType="textCapCharacters"/>
+          <LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="18dp" android:gravity="end">
+            <!-- Reutilizamos BotonPrimario -->
+            <TextView android:id="@+id/btnBuscarHabitacion" style="@style/BotonPrimario" android:layout_width="176dp" android:layout_height="40dp" android:text="ingresar Datos"/>
+          </LinearLayout>
+        </LinearLayout>
+        <!-- ========================================= -->
+        <!-- DATOS DE LA RESERVA -->
+        <!-- ========================================= -->
+        <LinearLayout android:id="@+id/clDatosReserva" android:layout_width="330dp" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:layout_marginTop="22dp" android:background="@drawable/bg_contenedor_formulario" android:orientation="vertical" android:padding="19dp">
+          <!-- TIPO HABITACIÓN -->
+          <TextView android:id="@+id/tvLabelTipoHabitacion" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Tipo de Habitación" android:textColor="#424242" android:textSize="13sp"/>
+          <!-- Este valor se llenará después desde Java -->
+          <TextView android:id="@+id/tvTipoHabitacion" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="@color/texto_oscuro" android:textSize="16sp" android:textStyle="bold" tools:text="Doble"/>
+          <!-- PERSONAS -->
+          <TextView android:id="@+id/tvLabelPersonas" android:layout_width="match_parent" android:layout_height="24dp" android:layout_marginTop="15dp" android:gravity="center_vertical" android:text="Personas para la habitación:" android:textColor="#424242" android:textSize="16sp"/>
+          <EditText android:id="@+id/etCantidadPersonas" style="@style/CampoFormulario" android:layout_width="match_parent" android:layout_height="42dp" android:hint="Ej: 2" android:importantForAutofill="no" android:inputType="number"/>
+          <!-- FECHA ENTRADA -->
+          <TextView android:id="@+id/tvLabelFechaEntrada" android:layout_width="match_parent" android:layout_height="24dp" android:layout_marginTop="15dp" android:gravity="center_vertical" android:text="Fecha de entrada:" android:textColor="#424242" android:textSize="16sp"/>
+          <EditText android:id="@+id/etFechaEntrada" style="@style/CampoFormulario" android:layout_width="match_parent" android:layout_height="42dp" android:hint="Ej: 17/08/2026" android:focusable="false" android:clickable="true"/>
+          <!-- FECHA SALIDA -->
+          <TextView android:id="@+id/tvLabelFechaSalida" android:layout_width="match_parent" android:layout_height="24dp" android:layout_marginTop="15dp" android:gravity="center_vertical" android:text="Fecha de salida:" android:textColor="#424242" android:textSize="16sp"/>
+          <EditText android:id="@+id/etFechaSalida" style="@style/CampoFormulario" android:layout_width="match_parent" android:layout_height="42dp" android:hint="Ej: 20/08/2026" android:focusable="false" android:clickable="true"/>
+          <!-- CORREO -->
+          <TextView android:id="@+id/tvLabelCorreoReserva" android:layout_width="match_parent" android:layout_height="24dp" android:layout_marginTop="15dp" android:gravity="center_vertical" android:text="Correo:" android:textColor="#424242" android:textSize="16sp"/>
+          <EditText android:id="@+id/etCorreoReserva" style="@style/CampoFormulario" android:layout_width="match_parent" android:layout_height="42dp" android:hint="Ej: cliente@correo.com" android:importantForAutofill="no" android:inputType="textEmailAddress"/>
+        </LinearLayout>
+        <!-- ========================================= -->
+        <!-- DATOS DEL CLIENTE -->
+        <!-- ========================================= -->
+        <!-- ========================================= -->
+        <!-- DATOS DEL CLIENTE -->
+        <!-- ========================================= -->
+        <LinearLayout android:id="@+id/clDatosCliente" android:layout_width="330dp" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:layout_marginTop="22dp" android:background="@drawable/bg_contenedor_formulario" android:orientation="vertical" android:padding="19dp">
+          <!-- IDENTIFICACIÓN -->
+          <TextView android:layout_width="match_parent" android:layout_height="24dp" android:text="Identificación:" android:textColor="#424242" android:textSize="16sp"/>
+          <LinearLayout android:layout_width="match_parent" android:layout_height="42dp" android:orientation="horizontal">
+            <EditText android:id="@+id/etIdentificacionCliente" style="@style/CampoFormulario" android:layout_width="0dp" android:layout_height="42dp" android:layout_weight="1" android:hint="Ej: 0987654321" android:importantForAutofill="no" android:inputType="number"/>
+            <TextView android:id="@+id/btnBuscarCliente" style="@style/BotonPrimario" android:layout_width="72dp" android:layout_height="42dp" android:layout_marginStart="8dp" android:text="Buscar"/>
+          </LinearLayout>
+          <!-- NOMBRES -->
+          <TextView android:layout_width="match_parent" android:layout_height="24dp" android:layout_marginTop="15dp" android:text="Nombres:" android:textColor="#424242" android:textSize="16sp"/>
+          <EditText android:id="@+id/etNombresCliente" style="@style/CampoFormulario" android:layout_width="match_parent" android:layout_height="42dp" android:hint="Ej: Ana María" android:importantForAutofill="no" android:inputType="textPersonName"/>
+          <!-- APELLIDOS -->
+          <TextView android:layout_width="match_parent" android:layout_height="24dp" android:layout_marginTop="15dp" android:text="Apellidos:" android:textColor="#424242" android:textSize="16sp"/>
+          <EditText android:id="@+id/etApellidosCliente" style="@style/CampoFormulario" android:layout_width="match_parent" android:layout_height="42dp" android:hint="Ej: López Castro" android:importantForAutofill="no" android:inputType="textPersonName"/>
+          <!-- CORREO -->
+          <TextView android:layout_width="match_parent" android:layout_height="24dp" android:layout_marginTop="15dp" android:text="Correo:" android:textColor="#424242" android:textSize="16sp"/>
+          <EditText android:id="@+id/etCorreoCliente" style="@style/CampoFormulario" android:layout_width="match_parent" android:layout_height="42dp" android:hint="Ej: cliente@correo.com" android:importantForAutofill="no" android:inputType="textEmailAddress"/>
+        </LinearLayout>
+        <!-- ========================================= -->
+        <!-- BOTONES FINALES -->
+        <!-- ========================================= -->
+        <LinearLayout android:id="@+id/clBotonesReserva" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="22dp" android:gravity="center" android:orientation="horizontal">
+          <TextView android:id="@+id/btnReservar" style="@style/BotonRedondoPrimario" android:layout_width="123dp" android:layout_height="40dp" android:text="Reservar"/>
+          <TextView android:id="@+id/btnCancelar" style="@style/BotonRedondoSecundario" android:layout_width="124dp" android:layout_height="40dp" android:layout_marginStart="22dp" android:text="Cancelar"/>
+        </LinearLayout>
+      </LinearLayout>
+    </ScrollView>
+    <!-- ========================================= -->
+    <!-- BOTTOM NAV REUTILIZADO -->
+    <!-- ========================================= -->
+    <include android:id="@+id/clNavegacionBar" layout="@layout/bottom_nav_bar" android:layout_width="0dp" android:layout_height="wrap_content" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintBottom_toBottomOf="parent"/>
+    <!-- Popup del avatar -->
+    <include android:id="@+id/popupMenuAvatar" layout="@layout/popup_menu_avatar" android:layout_width="170dp" android:layout_height="wrap_content" android:layout_marginTop="79dp" android:layout_marginEnd="16dp" android:visibility="gone" android:elevation="20dp" app:layout_constraintTop_toTopOf="parent" app:layout_constraintEnd_toEndOf="parent"/>
+  </androidx.constraintlayout.widget.ConstraintLayout>
+  <!-- Menú lateral real del DrawerLayout -->
+  <include android:id="@+id/drawerMenuLateral" layout="@layout/activity_menu_lateral" android:layout_width="320dp" android:layout_height="match_parent" android:layout_gravity="start"/>
+</androidx.drawerlayout.widget.DrawerLayout>
